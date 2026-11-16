@@ -1,0 +1,14 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN pip install --no-cache-dir \
+    kafka-python-ng \
+    psycopg2-binary \
+    redis \
+    loguru \
+    python-dotenv
+
+COPY consumers/ /app/consumers/
+
+CMD ["python", "-u", "consumers/stream_consumer.py"]

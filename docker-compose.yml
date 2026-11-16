@@ -166,6 +166,31 @@ services:
         taskmanager.numberOfTaskSlots: 4
         taskmanager.memory.process.size: 1024m
 
+  # ── STREAM CONSUMER (Real-Time Anti-Cheat & Storage) ───
+  stream-consumer:
+    build:
+      context: .
+      dockerfile: Dockerfile.consumer
+    container_name: stream-consumer
+    networks: [gaming-net]
+    depends_on:
+      kafka:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: gameadmin
+      POSTGRES_PASSWORD: gamepass123
+      POSTGRES_DB: gaming_analytics
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    restart: unless-stopped
+
   # ── GRAFANA (Unified Analytics & Real-Time Alerts) ──────
   grafana:
     image: grafana/grafana:latest

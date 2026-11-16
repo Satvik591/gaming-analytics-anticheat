@@ -11,10 +11,9 @@ import time
 import random
 import json
 from datetime import datetime, timezone
-from confluent_kafka import Producer
 from loguru import logger
 
-from config import KAFKA_CONFIG, TOPICS, NUM_PLAYERS, CHAT_CHANNELS, EVENTS_PER_SECOND
+from config import KAFKA_CONFIG, TOPICS, NUM_PLAYERS, CHAT_CHANNELS, EVENTS_PER_SECOND, get_producer
 
 PLAYER_IDS = [f"player_{i:05d}" for i in range(NUM_PLAYERS)]
 
@@ -67,7 +66,7 @@ def generate_chat_message() -> dict:
 
 
 def run_producer(events_per_second: int = max(1, EVENTS_PER_SECOND // 3)):
-    producer = Producer(KAFKA_CONFIG)
+    producer = get_producer()
     topic    = TOPICS["chat"]
     interval = 1.0 / events_per_second
 

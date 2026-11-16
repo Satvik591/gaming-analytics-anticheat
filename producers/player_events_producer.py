@@ -12,11 +12,10 @@ import time
 import random
 import json
 from datetime import datetime, timezone
-from confluent_kafka import Producer
 from faker import Faker
 from loguru import logger
 
-from config import KAFKA_CONFIG, TOPICS, EVENTS_PER_SECOND, NUM_PLAYERS, NUM_MATCHES, EVENT_TYPES, FRAUD_INJECTION_RATE
+from config import KAFKA_CONFIG, TOPICS, EVENTS_PER_SECOND, NUM_PLAYERS, NUM_MATCHES, EVENT_TYPES, FRAUD_INJECTION_RATE, get_producer
 
 fake = Faker()
 
@@ -65,7 +64,7 @@ def delivery_report(err, msg):
 
 
 def run_producer(events_per_second: int = EVENTS_PER_SECOND):
-    producer = Producer(KAFKA_CONFIG)
+    producer = get_producer()
     topic    = TOPICS["player_events"]
     interval = 1.0 / events_per_second
 

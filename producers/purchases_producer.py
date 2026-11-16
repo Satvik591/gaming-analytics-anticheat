@@ -11,10 +11,9 @@ import time
 import random
 import json
 from datetime import datetime, timezone
-from confluent_kafka import Producer
 from loguru import logger
 
-from config import KAFKA_CONFIG, TOPICS, NUM_PLAYERS, ITEM_TYPES
+from config import KAFKA_CONFIG, TOPICS, NUM_PLAYERS, ITEM_TYPES, get_producer
 
 PLAYER_IDS = [f"player_{i:05d}" for i in range(NUM_PLAYERS)]
 
@@ -54,7 +53,7 @@ def generate_purchase(is_suspicious: bool = False) -> dict:
 
 
 def run_producer(interval_seconds: float = 3.0):
-    producer = Producer(KAFKA_CONFIG)
+    producer = get_producer()
     topic    = TOPICS["purchases"]
 
     logger.info(f"💰 Purchases Producer started | 1 purchase every {interval_seconds}s → topic: {topic}")

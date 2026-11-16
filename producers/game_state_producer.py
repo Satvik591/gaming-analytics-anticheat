@@ -18,10 +18,9 @@ import random
 import json
 import math
 from datetime import datetime, timezone
-from confluent_kafka import Producer
 from loguru import logger
 
-from config import KAFKA_CONFIG, TOPICS, NUM_PLAYERS, NUM_MATCHES, EVENTS_PER_SECOND, FRAUD_INJECTION_RATE
+from config import KAFKA_CONFIG, TOPICS, NUM_PLAYERS, NUM_MATCHES, EVENTS_PER_SECOND, FRAUD_INJECTION_RATE, get_producer
 
 PLAYER_IDS = [f"player_{i:05d}" for i in range(NUM_PLAYERS)]
 MATCH_IDS  = [f"match_{uuid.uuid4().hex[:8]}" for _ in range(NUM_MATCHES)]
@@ -89,7 +88,7 @@ def generate_game_state(tick: int, is_cheating: bool = False) -> dict:
 
 
 def run_producer(events_per_second: int = EVENTS_PER_SECOND):
-    producer = Producer(KAFKA_CONFIG)
+    producer = get_producer()
     topic    = TOPICS["game_state"]
     interval = 1.0 / events_per_second
 

@@ -148,4 +148,4 @@ LEFT JOIN serving_player_profiles pp ON cr.player_id = pp.player_id
 WHERE cr.detected_at > NOW() - INTERVAL '24 hours'
 ORDER BY cr.confidence_score DESC;
 
-RAISE NOTICE 'Database initialized successfully!';
+SELECT 'Database initialized successfully!' AS status;
