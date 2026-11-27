@@ -202,13 +202,13 @@ dbt test
 | Phase | Deliverable | Status |
 |---|---|---|
 | Phase 1 | Architecture + Tech decisions + Repo setup | ✅ Done |
-| Phase 2 | Docker stack + Kafka + All 5 Producers | 🔄 In Progress |
-| Phase 3 | Flink speed layer (anti-cheat job) | ⏳ Pending |
-| Phase 4 | Spark batch layer + ML training | ⏳ Pending |
-| Phase 5 | dbt models + Serving layer | ⏳ Pending |
-| Phase 6 | Unified Grafana Real-Time & BI Dashboard | ⏳ Pending |
+| Phase 2 | Docker stack + Kafka + All 5 Producers | ✅ Done |
+| Phase 3 | Speed layer (Real-time anti-cheat stream engine + Flink) | ✅ Done |
+| Phase 4 | Batch layer (Leaderboard recompute) + ML training | 🔄 In Progress (Batch Done) |
+| Phase 5 | dbt models + Serving layer (PostgreSQL + Redis) | ✅ Done |
+| Phase 6 | Unified Grafana Real-Time & BI Dashboard | ✅ Done |
 | Phase 7 | Great Expectations data quality | ⏳ Pending |
-| Phase 8 | Testing + Documentation | ⏳ Pending |
+| Phase 8 | Testing + Documentation | 🔄 In Progress |
 
 ---
 

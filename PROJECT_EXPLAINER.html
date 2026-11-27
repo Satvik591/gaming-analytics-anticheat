@@ -155,7 +155,13 @@ hr{border:none;border-top:1px solid var(--border);margin:1.5rem 0}
 <div id="intro" class="section active">
   <div class="hero">
     <h1>🎮 Gaming Analytics<br/>Anti-Cheat System</h1>
-    <p>A beginner-friendly, complete explanation of how this data engineering project works — from scratch, in plain English.</p>
+    <p>A production-grade <strong>Lambda Architecture</strong> data pipeline — built by <strong>Satvik Sharma</strong> &amp; <strong>Ishu Kumar</strong> — detecting cheaters in real-time (&lt;200ms) and computing full historical leaderboards.</p>
+    <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1rem">
+      <span class="badge b-green" style="font-size:.78rem;padding:.35rem .8rem">✅ Phase 1 &amp; Phase 2 Live</span>
+      <span class="badge b-cyan" style="font-size:.78rem;padding:.35rem .8rem">⚡ 14.9 Events/sec</span>
+      <span class="badge b-indigo" style="font-size:.78rem;padding:.35rem .8rem">🐳 9 Docker Services</span>
+      <span class="badge b-pink" style="font-size:.78rem;padding:.35rem .8rem">📊 Grafana Live @ localhost:3000</span>
+    </div>
   </div>
 
   <div class="section-label">What is this project?</div>
@@ -194,7 +200,8 @@ hr{border:none;border-top:1px solid var(--border);margin:1.5rem 0}
       <tr><td>Active matches</td><td>50 concurrent matches</td></tr>
       <tr><td>Fraud detection speed</td><td><span class="hl-green">&lt; 200ms</span></td></tr>
       <tr><td>Data sources</td><td>5 different event types</td></tr>
-      <tr><td>Total services running</td><td>8 Docker containers</td></tr>
+      <tr><td>Total services running</td><td>9 Docker containers (incl. stream-consumer)</td></tr>
+      <tr><td>Verified Live Scale</td><td><span class="hl-green">2.18M+ events &bull; 1,000 ranked players &bull; 300+ live alerts</span></td></tr>
     </table>
   </div>
 
@@ -260,8 +267,8 @@ hr{border:none;border-top:1px solid var(--border);margin:1.5rem 0}
     <div class="step">
       <div class="step-num" style="background:rgba(236,72,153,.2);border:1px solid var(--pink);color:var(--pink)">7</div>
       <div class="step-body">
-        <h4>📊 Superset + Grafana → Like a TV News Channel</h4>
-        <p><strong>Superset</strong> shows business analytics (leaderboards, fraud reports, player profiles) — like the news anchor presenting the story. <strong>Grafana</strong> shows real-time system health and alerts — like the breaking news ticker at the bottom of the screen.</p>
+        <h4>📊 Unified Grafana Dashboard → Like a TV News Control Room</h4>
+        <p><strong>Grafana</strong> is our single unified visualization layer — combining real-time fraud alerts (breaking news ticker) and historical leaderboards/analytics (the news studio) in one live dashboard at <code>localhost:3000</code>.</p>
       </div>
     </div>
 
@@ -291,62 +298,93 @@ hr{border:none;border-top:1px solid var(--border);margin:1.5rem 0}
   <div class="section-sub">Follow one gaming event from birth to dashboard — step by step</div>
 
   <div class="card">
-    <h2>🗺️ Full Data Flow Map</h2>
-    <div class="flow">
-      <div class="flow-box src">
-        <div class="icon">🎮</div>
-        <div class="name">5 Producers</div>
-        <div class="tech">Python scripts</div>
-      </div>
-      <div class="arrow">→</div>
-      <div class="flow-box kafka">
-        <div class="icon">📨</div>
-        <div class="name">Apache Kafka</div>
-        <div class="tech">6 topics</div>
-      </div>
-      <div class="arrow">→</div>
-      <div class="flow-box speed">
-        <div class="icon">⚡</div>
-        <div class="name">Flink</div>
-        <div class="tech">Speed Layer</div>
-      </div>
-      <div class="arrow">→</div>
-      <div class="flow-box serve">
-        <div class="icon">⚡💾</div>
-        <div class="name">Redis</div>
-        <div class="tech">Hot store</div>
-      </div>
-      <div class="arrow">→</div>
-      <div class="flow-box dash">
-        <div class="icon">📊</div>
-        <div class="name">Grafana</div>
-        <div class="tech">Live alerts</div>
-      </div>
+    <h2>🗺️ Interactive Animated Lambda Pipeline</h2>
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:1rem">Watch how every gaming event splits into the <strong style="color:var(--green)">Speed Layer (&lt;200ms)</strong> and <strong style="color:var(--indigo)">Batch Layer (Full Recompute)</strong> before merging in the <strong style="color:var(--pink)">Unified Grafana Dashboard</strong>.</p>
+    <div style="overflow-x:auto;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:1rem">
+      <svg viewBox="0 0 980 340" style="width:100%;min-width:740px;height:auto;display:block">
+        <defs>
+          <linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient>
+          <linearGradient id="gOrange" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#ef4444"/></linearGradient>
+          <linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient>
+          <linearGradient id="gIndigo" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#a855f7"/></linearGradient>
+          <linearGradient id="gPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ec4899"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <!-- Background Lanes -->
+        <rect x="375" y="18" width="385" height="135" rx="14" fill="rgba(16,185,129,0.05)" stroke="rgba(16,185,129,0.28)" stroke-dasharray="6 4"/>
+        <text x="390" y="38" fill="#10b981" font-size="11" font-weight="700" font-family="Segoe UI,sans-serif">⚡ SPEED LAYER (Real-Time &lt; 200ms)</text>
+        <rect x="375" y="185" width="385" height="135" rx="14" fill="rgba(99,102,241,0.06)" stroke="rgba(99,102,241,0.3)" stroke-dasharray="6 4"/>
+        <text x="390" y="205" fill="#818cf8" font-size="11" font-weight="700" font-family="Segoe UI,sans-serif">🔵 BATCH LAYER (100% Accurate Recompute)</text>
+
+        <!-- Paths -->
+        <path id="p1" d="M 155 170 L 210 170" stroke="#06b6d4" stroke-width="2.5" fill="none"/>
+        <path id="pSpeed1" d="M 335 155 C 360 155, 360 95, 395 95" stroke="#10b981" stroke-width="2.5" fill="none"/>
+        <path id="pSpeed2" d="M 555 95 L 605 95" stroke="#10b981" stroke-width="2.5" fill="none"/>
+        <path id="pSpeed3" d="M 745 95 C 780 95, 780 155, 815 155" stroke="#ec4899" stroke-width="2.5" fill="none"/>
+        <path id="pBatch1" d="M 335 185 C 360 185, 360 255, 395 255" stroke="#6366f1" stroke-width="2.5" fill="none"/>
+        <path id="pBatch2" d="M 555 255 L 605 255" stroke="#a855f7" stroke-width="2.5" fill="none"/>
+        <path id="pBatch3" d="M 745 255 C 780 255, 780 185, 815 185" stroke="#ec4899" stroke-width="2.5" fill="none"/>
+
+        <!-- Animated Data Packets -->
+        <circle r="4.5" fill="#06b6d4" filter="url(#glow)"><animateMotion dur="1.4s" repeatCount="indefinite" path="M 155 170 L 210 170"/></circle>
+        <circle r="4.5" fill="#10b981" filter="url(#glow)"><animateMotion dur="1.6s" repeatCount="indefinite" path="M 335 155 C 360 155, 360 95, 395 95"/></circle>
+        <circle r="4.5" fill="#10b981" filter="url(#glow)"><animateMotion dur="1.2s" repeatCount="indefinite" path="M 555 95 L 605 95"/></circle>
+        <circle r="4.5" fill="#ec4899" filter="url(#glow)"><animateMotion dur="1.6s" repeatCount="indefinite" path="M 745 95 C 780 95, 780 155, 815 155"/></circle>
+        <circle r="4.5" fill="#818cf8" filter="url(#glow)"><animateMotion dur="2.2s" repeatCount="indefinite" path="M 335 185 C 360 185, 360 255, 395 255"/></circle>
+        <circle r="4.5" fill="#a855f7" filter="url(#glow)"><animateMotion dur="1.8s" repeatCount="indefinite" path="M 555 255 L 605 255"/></circle>
+        <circle r="4.5" fill="#ec4899" filter="url(#glow)"><animateMotion dur="2.2s" repeatCount="indefinite" path="M 745 255 C 780 255, 780 185, 815 185"/></circle>
+
+        <!-- Node 1: Producers -->
+        <rect x="15" y="120" width="140" height="100" rx="14" fill="#161d2e" stroke="url(#gCyan)" stroke-width="2"/>
+        <text x="85" y="150" text-anchor="middle" font-size="22">🎮</text>
+        <text x="85" y="175" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="Segoe UI,sans-serif">5 Producers</text>
+        <text x="85" y="193" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">15+ events/sec</text>
+        <text x="85" y="207" text-anchor="middle" fill="#06b6d4" font-size="9" font-family="monospace">run_all.py</text>
+
+        <!-- Node 2: Kafka -->
+        <rect x="210" y="120" width="125" height="100" rx="14" fill="#161d2e" stroke="url(#gOrange)" stroke-width="2"/>
+        <text x="272" y="150" text-anchor="middle" font-size="22">📨</text>
+        <text x="272" y="175" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="Segoe UI,sans-serif">Apache Kafka</text>
+        <text x="272" y="193" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">6 Topics + Avro</text>
+        <text x="272" y="207" text-anchor="middle" fill="#f59e0b" font-size="9" font-family="monospace">7-day retention</text>
+
+        <!-- Node 3a: Stream Consumer / Flink -->
+        <rect x="395" y="52" width="160" height="86" rx="12" fill="#161d2e" stroke="url(#gGreen)" stroke-width="2"/>
+        <text x="475" y="79" text-anchor="middle" font-size="19">⚡</text>
+        <text x="475" y="100" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700" font-family="Segoe UI,sans-serif">Anti-Cheat Engine</text>
+        <text x="475" y="116" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="monospace">stream-consumer + Flink</text>
+        <text x="475" y="129" text-anchor="middle" fill="#10b981" font-size="9" font-family="monospace">Aimbot/Speed/Macro</text>
+
+        <!-- Node 4a: Redis -->
+        <rect x="605" y="52" width="140" height="86" rx="12" fill="#161d2e" stroke="#ef4444" stroke-width="2"/>
+        <text x="675" y="79" text-anchor="middle" font-size="19">🔴</text>
+        <text x="675" y="100" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700" font-family="Segoe UI,sans-serif">Redis Hot Cache</text>
+        <text x="675" y="116" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="monospace">cheater:player_id</text>
+        <text x="675" y="129" text-anchor="middle" fill="#f87171" font-size="9" font-family="monospace">&lt; 1ms lookup</text>
+
+        <!-- Node 3b: Batch Layer -->
+        <rect x="395" y="215" width="160" height="86" rx="12" fill="#161d2e" stroke="url(#gIndigo)" stroke-width="2"/>
+        <text x="475" y="242" text-anchor="middle" font-size="19">🔵</text>
+        <text x="475" y="263" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700" font-family="Segoe UI,sans-serif">Batch &amp; dbt Layer</text>
+        <text x="475" y="279" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="monospace">Spark + run_batch_job</text>
+        <text x="475" y="292" text-anchor="middle" fill="#818cf8" font-size="9" font-family="monospace">1,000+ player ranks</text>
+
+        <!-- Node 4b: PostgreSQL -->
+        <rect x="605" y="215" width="140" height="86" rx="12" fill="#161d2e" stroke="#a855f7" stroke-width="2"/>
+        <text x="675" y="242" text-anchor="middle" font-size="19">🐘</text>
+        <text x="675" y="263" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700" font-family="Segoe UI,sans-serif">PostgreSQL 15</text>
+        <text x="675" y="279" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="monospace">Raw + Serving Tables</text>
+        <text x="675" y="292" text-anchor="middle" fill="#c084fc" font-size="9" font-family="monospace">2.18M+ events stored</text>
+
+        <!-- Node 5: Grafana -->
+        <rect x="815" y="115" width="150" height="110" rx="14" fill="#161d2e" stroke="url(#gPink)" stroke-width="2.2"/>
+        <text x="890" y="147" text-anchor="middle" font-size="24">📊</text>
+        <text x="890" y="172" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="Segoe UI,sans-serif">Grafana Dashboard</text>
+        <text x="890" y="190" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="monospace">9 Live Panels</text>
+        <text x="890" y="206" text-anchor="middle" fill="#f472b6" font-size="9.5" font-family="monospace">localhost:3000</text>
+      </svg>
     </div>
-    <div class="flow">
-      <div class="flow-box src" style="opacity:0;pointer-events:none">
-        <div class="icon">🎮</div><div class="name">.</div>
-      </div>
-      <div class="arrow" style="opacity:0">→</div>
-      <div class="flow-box batch">
-        <div class="icon">🔵</div>
-        <div class="name">Spark</div>
-        <div class="tech">Batch Layer</div>
-      </div>
-      <div class="arrow">→</div>
-      <div class="flow-box serve">
-        <div class="icon">🐘💾</div>
-        <div class="name">PostgreSQL</div>
-        <div class="tech">Cold store</div>
-      </div>
-      <div class="arrow">→</div>
-      <div class="flow-box dash">
-        <div class="icon">📈</div>
-        <div class="name">Superset</div>
-        <div class="tech">Dashboards</div>
-      </div>
-    </div>
-    <p style="font-size:.8rem;color:var(--muted);margin-top:.5rem">↑ Top row = Speed path (real-time). Bottom row = Batch path (hourly). Both paths read from Kafka.</p>
+    <p style="font-size:.8rem;color:var(--muted);margin-top:.7rem">↑ Top lane = <strong style="color:var(--green)">Speed Layer</strong> (real-time cheat flags in &lt;200ms). Bottom lane = <strong style="color:var(--indigo)">Batch Layer</strong> (full historical recompute). Both merge into the <strong>Unified Grafana Dashboard</strong>.</p>
   </div>
 
   <div class="section-label" style="margin-top:2rem">Follow ONE event through the system</div>
@@ -710,12 +748,12 @@ hr{border:none;border-top:1px solid var(--border);margin:1.5rem 0}
 <!-- ══════════ PHASE 2 ══════════ -->
 <div id="phase2" class="section">
   <div class="section-label">Phase 2</div>
-  <div class="section-title">🔧 Phase 2 — Data Contracts, Transformations & Dashboards</div>
-  <div class="section-sub">Avro schemas, complete dbt model suite, Grafana + Superset dashboards</div>
+  <div class="section-title">🔧 Phase 2 — End-to-End Implementation &amp; Live Dashboard</div>
+  <div class="section-sub">Avro schemas, real-time stream consumer, batch leaderboard recompute, dbt models &amp; live Grafana dashboard</div>
 
-  <div class="card" style="border-color:rgba(99,102,241,.3)">
-    <h2>🔄 Status: IN PROGRESS — Starting Now</h2>
-    <p>Phase 2 builds the data quality and transformation layer that sits between raw data and dashboards.</p>
+  <div class="card" style="border-color:rgba(16,185,129,.4)">
+    <h2>✅ Status: COMPLETE &amp; VERIFIED LIVE</h2>
+    <p>All 9 Docker services, 5 Kafka producers, real-time anti-cheat stream consumer, batch leaderboard job, and the unified 9-panel Grafana dashboard are running end-to-end.</p>
   </div>
 
   <div class="steps">
@@ -764,13 +802,16 @@ hr{border:none;border-top:1px solid var(--border);margin:1.5rem 0}
     </div>
 
     <div class="step">
-      <div class="step-num" style="background:rgba(99,102,241,.15);border:1px solid var(--indigo);color:var(--indigo)">2.4</div>
+      <div class="step-num" style="background:rgba(16,185,129,.15);border:1px solid var(--green);color:var(--green)">2.4</div>
       <div class="step-body">
-        <h4>📈 Superset Dashboard — Business Analytics</h4>
-        <p><strong>What:</strong> Charts and reports showing leaderboards, player profiles, match analytics.<br/>
-        <strong>Why:</strong> Superset connects to PostgreSQL dbt mart tables and provides rich SQL-powered visualizations.<br/>
-        <strong>Charts:</strong> Top 100 leaderboard table, fraud rate by region bar chart, purchases heatmap, match duration distribution.</p>
-        <div class="tl-files"><span class="tl-file">dashboards/superset/dashboard_export.json</span></div>
+        <h4>⚡ Real-Time Stream Consumer &amp; Batch Recompute</h4>
+        <p><strong>Stream Consumer:</strong> Containerized Python engine (<code>consumers/stream_consumer.py</code>) consuming all 5 Kafka topics, flagging Aimbot/Speedhack/Macro cheaters in real time into PostgreSQL &amp; Redis.<br/>
+        <strong>Batch Recompute:</strong> <code>spark/jobs/run_batch_job.py</code> recomputes <code>serving_leaderboard</code> &amp; <code>serving_player_profiles</code> for all 1,000 players.</p>
+        <div class="tl-files">
+          <span class="tl-file">consumers/stream_consumer.py</span>
+          <span class="tl-file">Dockerfile.consumer</span>
+          <span class="tl-file">spark/jobs/run_batch_job.py</span>
+        </div>
       </div>
     </div>
   </div>
